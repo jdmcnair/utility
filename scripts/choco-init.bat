@@ -40,6 +40,7 @@ choco install -y gimp
 choco install -y greenshot
 choco install -y mremoteng
 choco install -y microsoftazurestorageexplorer
+choco install -y bitwarden
 
 REM Media
 choco install -y vlc
