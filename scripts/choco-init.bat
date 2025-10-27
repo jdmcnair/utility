@@ -19,7 +19,8 @@ REM choco install -y docker-toolbox
 REM choco install -y vagrant
 choco install -y anaconda3 --params '"/AddToPath"'
 choco install -y mongodb
-choco install -y studio3t
+choco install -y mongodb-compass
+REM choco install -y studio3t
 choco install -y make
 choco install -y postman
 choco install -y openlens --version=6.2.3
