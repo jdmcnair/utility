@@ -13,6 +13,7 @@ choco install -y azure-cli
 choco install -y vscode
 choco install -y notepadplusplus
 choco install -y terraform
+choco install -y cursoride
 REM choco install -y gitkraken
 REM choco install -y virtualbox
 REM choco install -y docker-toolbox
