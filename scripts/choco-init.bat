@@ -13,18 +13,17 @@ choco install -y azure-cli
 choco install -y vscode
 choco install -y notepadplusplus
 choco install -y terraform
-choco install -y cursoride
 choco install -y uv
 REM choco install -y gitkraken
 REM choco install -y virtualbox
 REM choco install -y docker-toolbox
 REM choco install -y vagrant
-choco install -y anaconda3 --params '"/AddToPath"'
-choco install -y mongodb
+REM choco install -y anaconda3 --params '"/AddToPath"'
+REM choco install -y mongodb
 choco install -y mongodb-compass
 REM choco install -y studio3t
 choco install -y make
-choco install -y postman
+choco install -y bruno
 choco install -y openlens --version=6.2.3
 choco install -y winscp.install
 choco install -y openvpn
@@ -47,6 +46,7 @@ choco install -y bitwarden
 
 REM Media
 choco install -y vlc
+choco install -y handbrake
 
 REM AHQ allocations requirements
 REM choco install -y jdk8

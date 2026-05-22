@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  oracle11:
+    image: wnameless/oracle-xe-11g-r2
+    container_name: oracle11
+    restart: unless-stopped
+    ports:
+      - "1521:1521"
+      - "8080:8080"
+    environment:
+      ORACLE_ALLOW_REMOTE: "true"
+    volumes:
+      - oracle11-data:/u01/app/oracle
+
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: changeme
+    volumes:
+      - mongodb-data:/data/db
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    restart: unless-stopped
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  oracle11-data:
+  mongodb-data:
+  sqlserver-data:
