@@ -43,6 +43,7 @@ choco install -y greenshot
 choco install -y mremoteng
 choco install -y microsoftazurestorageexplorer
 choco install -y bitwarden
+choco install -y citrix-workspace
 
 REM Media
 choco install -y vlc
