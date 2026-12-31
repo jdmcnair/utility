@@ -6,8 +6,10 @@
 $user = 'jason.mcnair@owex.corp'
 $exe  = 'C:\Program Files (x86)\Microsoft SQL Server Management Studio 20\Common7\IDE\Ssms.exe'
 
+$setCmd = "[Environment]::SetEnvironmentVariable('OWEX_PASSWORD', '<password>', 'User')"
+
 if (-not $env:OWEX_PASSWORD) {
-    Write-Error 'Environment variable OWEX_PASSWORD is not set.'
+    Write-Error "Environment variable OWEX_PASSWORD is not set. Set it at User level with:`n  $setCmd`nThen open a new terminal (or set `$env:OWEX_PASSWORD for this session)."
     exit 1
 }
 
@@ -52,4 +54,17 @@ public static class NetOnly {
 }
 '@
 
-[NetOnly]::Start($user, $env:OWEX_PASSWORD, $exe)
+try {
+    [NetOnly]::Start($user, $env:OWEX_PASSWORD, $exe)
+}
+catch [System.ComponentModel.Win32Exception] {
+    # 1326 = ERROR_LOGON_FAILURE (bad user name or password)
+    # 1327/1328/1331 = account restriction / logon hours / account disabled
+    if ($_.Exception.NativeErrorCode -eq 1326) {
+        Write-Error "Logon failed: incorrect user name or password. Update the stored password with:`n  $setCmd"
+    }
+    else {
+        Write-Error "Failed to start SSMS: $($_.Exception.Message) (error $($_.Exception.NativeErrorCode))"
+    }
+    exit 1
+}
