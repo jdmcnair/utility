@@ -15,7 +15,7 @@ automatically with no wrapper files.
 # Expose every c:/utility/scripts/*.ps1 as a command (name without ".ps1").
 for f in /c/utility/scripts/*.ps1; do
   n=$(basename "$f" .ps1)
-  eval "$n() { powershell -NoProfile -ExecutionPolicy Bypass -File '$f' \"\$@\"; }"
+  eval "$n() { powershell -ExecutionPolicy Bypass -File '$f' \"\$@\"; }"
 done
 unset f n
 # <<< utility ps1 commands <<<
@@ -25,7 +25,7 @@ Notes:
 - Arguments are passed through as-is and the script's exit code is preserved.
 - These are shell functions, so they only exist in interactive Git Bash sessions that
   loaded the profile. From PowerShell, put this folder on `PATH` and run `name` directly.
-- Scripts are run with `-NoProfile -ExecutionPolicy Bypass`.
+- Scripts are run with `-ExecutionPolicy Bypass` and your PowerShell profile loaded (the profile holds the conda init that `conda activate` needs).
 
 ## Scripts
 
